@@ -18,7 +18,7 @@ export const checklistModel = defineDocumentModel({
 });
 ```
 
-`src/checklist/modules/items.ts` declares the `addItem` and `setItemDone` operations on it, each with its input and errors. `src/checklist/index.ts` puts that version in a family with `defineDocumentModelFamily` and calls `materialize`, which returns a `DocumentModelModule` with `reducer`, `actions`, `utils` and the stored `documentModel`.
+`src/checklist/modules/items.ts` declares the `addItem` and `setItemDone` operations on it, each with its input and the errors it throws. `src/checklist/errors.ts` declares those errors once with `ph.error`. `src/checklist/index.ts` puts that version in a family with `defineDocumentModelFamily` and calls `materialize`, which returns a `DocumentModelModule` with `reducer`, `actions`, `utils` and the stored `documentModel`.
 
 The demo registers that module with an in-process reactor through `withDocumentModelSources([Checklist])`, adds two items, ticks one off, and reads the document back:
 
@@ -52,7 +52,7 @@ pnpm test      # vitest: the model on its own, then in an in-process reactor
 
 | Requirement | Why |
 |-------------|-----|
-| `document-model` and `@powerhousedao/reactor` 6.2.3-dev.102 or a later dev build | The first build where `scopes.local` is optional (powerhouse#3395). On dev.101 `scopes.local` is required, so the model above fails to typecheck. The recipe pins dev.102 itself; the catalog stays on dev.79 |
+| `document-model` and `@powerhousedao/reactor` 6.3.0-dev.25 or a later dev build | The first build with `ph.error`, which declares the operation errors (powerhouse#3479). `scopes.local` is optional from 6.2.3-dev.102 on (powerhouse#3395). The recipe pins 6.3.0-dev.25 itself; the catalog stays on dev.79 |
 | Node 24 or later | The published reactor calls `Error.isError`, which Node 22 does not have |
 
 ## Architecture
@@ -60,7 +60,8 @@ pnpm test      # vitest: the model on its own, then in an in-process reactor
 | Module | Purpose |
 |--------|---------|
 | `src/checklist/definition.ts` | Declares the model and its state types, with `global` only |
-| `src/checklist/modules/items.ts` | Declares the `addItem` and `setItemDone` operations and their errors |
+| `src/checklist/errors.ts` | Declares the errors the operations throw |
+| `src/checklist/modules/items.ts` | Declares the `addItem` and `setItemDone` operations and lists their errors |
 | `src/checklist/index.ts` | Materializes the family and exports `Checklist`, the version 1 module |
 | `src/scenario.ts` | Runs the checklist in an in-process reactor and compares it with the explicit-local twin |
 | `src/demo.ts` | Prints the scenario |
