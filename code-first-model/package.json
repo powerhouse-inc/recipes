@@ -11,10 +11,10 @@
     "start": "node --import tsx src/demo.ts"
   },
   "dependencies": {
-    "@powerhousedao/reactor": "6.2.3-dev.102",
-    "@powerhousedao/shared": "6.2.3-dev.102",
-    "@renown/sdk": "6.2.3-dev.102",
-    "document-model": "6.2.3-dev.102"
+    "@powerhousedao/reactor": "6.3.0-dev.25",
+    "@powerhousedao/shared": "6.3.0-dev.25",
+    "@renown/sdk": "6.3.0-dev.25",
+    "document-model": "6.3.0-dev.25"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

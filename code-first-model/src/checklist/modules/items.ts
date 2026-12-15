@@ -4,6 +4,7 @@
  */
 import { ph } from "document-model";
 import { checklistModel } from "../definition.js";
+import { DuplicateItem, MissingItem } from "../errors.js";
 
 export const checklistItems = checklistModel.module("items", {
   operations: ({ global }) => ({
@@ -14,7 +15,7 @@ export const checklistItems = checklistModel.module("items", {
           label: ph.String({ required: true }),
         },
       }),
-      errors: { DuplicateItem: { code: "DUPLICATE_ITEM" } },
+      errors: [DuplicateItem],
       reduce(state, input, { errors }) {
         if (state.items.some((item) => item.id === input.id)) {
           throw new errors.DuplicateItem(
@@ -32,7 +33,7 @@ export const checklistItems = checklistModel.module("items", {
           done: ph.Boolean({ required: true }),
         },
       }),
-      errors: { MissingItem: { code: "MISSING_ITEM" } },
+      errors: [MissingItem],
       reduce(state, input, { errors }) {
         const item = state.items.find((candidate) => candidate.id === input.id);
         if (item === undefined) {
