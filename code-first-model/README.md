@@ -18,7 +18,7 @@ export const checklistModel = defineDocumentModel({
 });
 ```
 
-`src/checklist/modules/items.ts` declares the `addItem` and `setItemDone` operations on it, each with its input and errors. `src/checklist/index.ts` puts that version in a family with `defineDocumentModelFamily` and calls `materialize`, which returns a `DocumentModelModule` with `reducer`, `actions`, `utils` and the stored `documentModel`.
+`src/checklist/modules/items.ts` declares the `addItem` and `setItemDone` operations on it, each with its input and the errors it lists from `src/checklist/errors.ts`. `src/checklist/index.ts` puts that version in a family with `defineDocumentModelFamily` and calls `materialize`, which returns a `DocumentModelModule` with `reducer`, `actions`, `utils` and the stored `documentModel`.
 
 The demo registers that module with an in-process reactor through `withDocumentModelSources([Checklist])`, adds two items, ticks one off, and reads the document back:
 
@@ -60,6 +60,7 @@ pnpm test      # vitest: the model on its own, then in an in-process reactor
 | Module | Purpose |
 |--------|---------|
 | `src/checklist/definition.ts` | Declares the model and its state types, with `global` only |
+| `src/checklist/errors.ts` | Declares the operation errors with `ph.error` |
 | `src/checklist/modules/items.ts` | Declares the `addItem` and `setItemDone` operations and their errors |
 | `src/checklist/index.ts` | Materializes the family and exports `Checklist`, the version 1 module |
 | `src/scenario.ts` | Runs the checklist in an in-process reactor and compares it with the explicit-local twin |

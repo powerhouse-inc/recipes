@@ -97,6 +97,7 @@ const ownerOnly: IAuthorizationService = {
     policy: AuthorizationPolicy.DOCUMENT_PERMISSIONS,
   },
   isSupremeAdmin: () => false,
+  isOperator: () => false,
   canCreate: (address) => address !== undefined,
   canRead: (id, address) => Promise.resolve(owners.get(id) === address),
   canWrite: (id, address) => Promise.resolve(owners.get(id) === address),

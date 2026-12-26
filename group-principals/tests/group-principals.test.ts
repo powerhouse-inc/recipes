@@ -11,12 +11,7 @@ import {
   type IReactorClient,
   type JobInfo,
 } from "@powerhousedao/reactor";
-import {
-  addMember,
-  ReactorGroup,
-  removeMember,
-  utils as groupUtils,
-} from "@powerhousedao/reactor-group/document-models/reactor-group";
+import { ReactorGroup } from "@powerhousedao/reactor-group/document-models/reactor-group";
 import {
   AUTH_NO_GRANT_REASON,
   garbageCollect,
@@ -34,6 +29,8 @@ import {
 } from "document-models/expense-report/v1";
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { buildSignedReactor, createSigner } from "../src/signers.js";
+
+const { addMember, removeMember } = ReactorGroup.actions;
 
 const ALICE = "0xAAaAAaAaAAAAaaaAaAAaaAaAAAaAaAaAAAAAaAA0";
 const BOB = "0xBBBbbbBBbBbBBBBbbBBbbbbbBBbbBBbbBbbBbBB1";
@@ -186,7 +183,7 @@ describe("group principals", () => {
   beforeEach(async () => {
     reactor = await buildReactor();
 
-    const roster = groupUtils.createDocument();
+    const roster = ReactorGroup.utils.createDocument();
     rosterId = roster.header.id;
     await settle(reactor, await reactor.create(roster, signers.get(ALICE)));
     await execute(

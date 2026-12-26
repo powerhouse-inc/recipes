@@ -27,6 +27,7 @@
     "@powerhousedao/design-system": "catalog:",
     "@powerhousedao/document-engineering": "1.40.5",
     "@powerhousedao/ph-cli": "catalog:",
+    "@powerhousedao/shared": "catalog:",
     "@tailwindcss/cli": "^4.1.18",
     "@types/react": "^19.0.0",
     "document-model": "catalog:",

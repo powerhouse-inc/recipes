@@ -1,7 +1,13 @@
 import { defineConfig, devices } from "@playwright/test";
+import {
+  LOCAL_SIGN_IN_SECRET_ENV,
+  newSignInSecret,
+} from "@powerhousedao/shared/clis/local-sign-in";
+import { fileURLToPath } from "node:url";
+import { BASE_URL, PORT, SECRET_ENV } from "./test/e2e/server.js";
 
-const PORT = 4199;
-const BASE_URL = `http://localhost:${PORT}`;
+// Shared with the test workers, which mint sign-in links from it.
+const signInSecret = (process.env[SECRET_ENV] ??= newSignInSecret());
 
 export default defineConfig({
   testDir: "./test/e2e",
@@ -44,6 +50,14 @@ export default defineConfig({
   // hosts/connect/routes/ on start, so the tests need no build first.
   webServer: {
     command: `pnpm exec ph-cli connect studio --port ${PORT} --strictPort`,
+    env: {
+      [LOCAL_SIGN_IN_SECRET_ENV]: signInSecret,
+      // An identity of its own: a link signs nobody in on a computer whose
+      // user is logged in with Renown.
+      PH_IDENTITY_HOME: fileURLToPath(
+        new URL(".ph/e2e-identity", import.meta.url),
+      ),
+    },
     url: BASE_URL,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

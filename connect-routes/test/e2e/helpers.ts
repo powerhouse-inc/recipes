@@ -1,4 +1,6 @@
 import { expect, type Page } from "@playwright/test";
+import { signInLink } from "@powerhousedao/shared/clis/local-sign-in";
+import { BASE_URL, SECRET_ENV } from "./server.js";
 
 // Adapted from @powerhousedao/e2e-utils (createLocalDrive), which is not on npm.
 
@@ -7,9 +9,19 @@ import { expect, type Page } from "@playwright/test";
  * the run inside the recipes CI job's 600s. */
 export const APP_READY_TIMEOUT = 45_000;
 
+/**
+ * Opens Connect by a sign-in link, as `ph dev` prints one. A page opened
+ * without it is asked for the link before its first write.
+ */
+async function signInByLink(page: Page) {
+  const secret = process.env[SECRET_ENV];
+  if (!secret) throw new Error(`${SECRET_ENV} is not set`);
+  await page.goto(signInLink(BASE_URL, secret));
+}
+
 /** Creates a drive in the browser's own storage, from Connect's home page. */
 export async function createLocalDrive(page: Page, driveName: string) {
-  await page.goto("/");
+  await signInByLink(page);
   const createDrive = page.getByText("Create New Drive");
   await expect(createDrive).toBeVisible({ timeout: APP_READY_TIMEOUT });
   await createDrive.click();

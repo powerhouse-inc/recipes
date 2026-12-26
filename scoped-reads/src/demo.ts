@@ -6,12 +6,7 @@ import {
   type IReactorClient,
   type JobInfo,
 } from "@powerhousedao/reactor";
-import {
-  addMember,
-  ReactorGroup,
-  removeMember,
-  utils as groupUtils,
-} from "@powerhousedao/reactor-group/document-models/reactor-group";
+import { ReactorGroup } from "@powerhousedao/reactor-group/document-models/reactor-group";
 import {
   initializeAuth,
   type Grant,
@@ -30,6 +25,8 @@ import {
   createSigner,
   type SignedReactor,
 } from "./signers.js";
+
+const { addMember, removeMember } = ReactorGroup.actions;
 
 const ALICE = "0xAAaAAaAaAAAAaaaAaAAaaAaAAAaAaAaAAAAAaAA0";
 const BOB = "0xBBBbbbBBbBbBBBBbbBBbbbbbBBbbBBbbBbbBbBB1";
@@ -211,7 +208,7 @@ async function main() {
   const client: IReactorClient = session.module.client;
   console.log(` done (${((performance.now() - t0) / 1000).toFixed(1)}s)\n`);
 
-  const roster = groupUtils.createDocument();
+  const roster = ReactorGroup.utils.createDocument();
   const rosterId = roster.header.id;
   await waitForJob(reactor, await reactor.create(roster, alice));
   await step(

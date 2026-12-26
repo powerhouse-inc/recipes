@@ -22,18 +22,12 @@ import {
   type IReactor,
   type JobInfo,
 } from "@powerhousedao/reactor";
-import {
-  addMember,
-  ReactorGroup,
-  removeMember,
-  utils as groupUtils,
-  type ReactorGroupDocument,
-} from "@powerhousedao/reactor-group/document-models/reactor-group";
+import { ReactorGroup } from "@powerhousedao/reactor-group/document-models/reactor-group";
 import {
   initializeAuth,
   type Grant,
 } from "@powerhousedao/shared/document-model";
-import type { Action, ILogger, Operation } from "document-model";
+import type { Action, DocumentOf, ILogger, Operation } from "document-model";
 import { documentModelDocumentModelModule } from "document-model";
 import {
   approveExpense,
@@ -46,6 +40,8 @@ import {
   createSigner,
   type SignedReactor,
 } from "./signers.js";
+
+const { addMember, removeMember } = ReactorGroup.actions;
 
 const ALICE = "0xAAaAAaAaAAAAaaaAaAAaaAaAAAaAaAaAAAAAaAA0";
 const BOB = "0xBBBbbbBBbBbBBBBbbBBbbbbbBBbbBBbbBbbBbBB1";
@@ -192,7 +188,7 @@ async function main() {
   console.log(` done (${((performance.now() - t0) / 1000).toFixed(1)}s)\n`);
 
   // ─── The roster: an ordinary document, governed like any other ───────
-  const roster = groupUtils.createDocument();
+  const roster = ReactorGroup.utils.createDocument();
   const rosterId = roster.header.id;
   await waitForJob(reactor, await reactor.create(roster, alice));
   console.log(`[Alice] created reviewers roster ${rosterId}\n`);
@@ -344,7 +340,8 @@ async function main() {
     );
   }
 
-  const finalRoster = await reactor.get<ReactorGroupDocument>(rosterId);
+  const finalRoster =
+    await reactor.get<DocumentOf<typeof ReactorGroup>>(rosterId);
   console.log("\n=== roster (state.global) ===");
   console.log(JSON.stringify(finalRoster.state.global, null, 2));
 
