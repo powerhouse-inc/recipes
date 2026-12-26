@@ -134,6 +134,8 @@ export function openAuthorization(): IAuthorizationService {
       policy: AuthorizationPolicy.OPEN,
     },
     isSupremeAdmin: () => true,
+    // OPEN lets everyone write, but makes nobody an operator of the host.
+    isOperator: () => false,
     canCreate: () => true,
     canRead: allow,
     canWrite: allow,

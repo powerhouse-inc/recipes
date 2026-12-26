@@ -5,12 +5,7 @@ import {
   type IReactorClient,
   type JobInfo,
 } from "@powerhousedao/reactor";
-import {
-  addMember,
-  ReactorGroup,
-  removeMember,
-  utils as groupUtils,
-} from "@powerhousedao/reactor-group/document-models/reactor-group";
+import { ReactorGroup } from "@powerhousedao/reactor-group/document-models/reactor-group";
 import {
   initializeAuth,
   type Grant,
@@ -27,6 +22,8 @@ import {
   utils as expenseUtils,
 } from "document-models/expense-report/v1";
 import { buildSignedReactor, createSigner } from "../src/signers.js";
+
+const { addMember, removeMember } = ReactorGroup.actions;
 
 const ALICE = "0xAAaAAaAaAAAAaaaAaAAaaAaAAAaAaAaAAAAAaAA0";
 const BOB = "0xBBBbbbBBbBbBBBBbbBBbbbbbBBbbBBbbBbbBbBB1";
@@ -177,7 +174,7 @@ describe("scoped reads", () => {
     clientsOf.set(reactor, clients);
     live = reactor;
 
-    const roster = groupUtils.createDocument();
+    const roster = ReactorGroup.utils.createDocument();
     const rosterId = roster.header.id;
     await waitForJob(reactor, await reactor.create(roster, signers.get(ALICE)));
     await step(

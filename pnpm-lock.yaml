@@ -367,6 +367,9 @@ importers:
       '@powerhousedao/ph-cli':
         specifier: 'catalog:'
         version: 6.2.3-dev.79(0db274785b204c1fd3ba5466dfec5a7c)
+      '@powerhousedao/shared':
+        specifier: 'catalog:'
+        version: 6.2.3-dev.79(@electric-sql/pglite@0.3.15)(@sentry/node-core@10.57.0(@opentelemetry/api@1.9.1)(@opentelemetry/core@2.7.1(@opentelemetry/api@1.9.1))(@opentelemetry/exporter-trace-otlp-http@0.218.0(@opentelemetry/api@1.9.1))(@opentelemetry/instrumentation@0.214.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.7.1(@opentelemetry/api@1.9.1))(@opentelemetry/semantic-conventions@1.41.1))(rolldown@1.2.9)
       '@tailwindcss/cli':
         specifier: ^4.1.18
         version: 4.2.2
